@@ -1,24 +1,21 @@
-import { useEffect, useState } from 'react'
-import { api } from '../api/client'
+import Hero from '../components/home/Hero'
+import Features from '../components/home/Features'
+import Community from '../components/home/Community'
+import Insights from '../components/home/Insights'
+import HowItWorks from '../components/home/HowItWorks'
+import CallToAction from '../components/home/CallToAction'
 import './home.css'
 
 function Home() {
-  // 'checking' | 'ok' | 'down' — confirms the client can reach Flask.
-  const [apiStatus, setApiStatus] = useState('checking')
-
-  useEffect(() => {
-    api.get('/health')
-      .then(() => setApiStatus('ok'))
-      .catch(() => setApiStatus('down'))
-  }, [])
-
   return (
-    <section className="home">
-      <h1>ReadEasy</h1>
-      <p className={`api-status api-status--${apiStatus}`}>
-        API: {apiStatus}
-      </p>
-    </section>
+    <>
+      <Hero />
+      <Features />
+      <Community />
+      <Insights />
+      <HowItWorks />
+      <CallToAction />
+    </>
   )
 }
 

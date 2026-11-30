@@ -1,0 +1,55 @@
+.spine-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  height: 220px;
+  border-bottom: 2px solid var(--spine-navy);
+}
+
+.spine-chart__bar {
+  position: relative;
+  flex: 1;
+  height: var(--h);
+  background: var(--c);
+  transform-origin: bottom;
+  animation: spine-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+/* The white "title band" across each spine, as in the logo. */
+.spine-chart__bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--band);
+  height: 2px;
+  background: #fff;
+}
+
+.spine-chart__value {
+  position: absolute;
+  top: -1.6em;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--spine-navy);
+}
+
+.spine-chart__labels {
+  display: flex;
+  margin-top: 8px;
+}
+
+.spine-chart__labels span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@keyframes spine-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
