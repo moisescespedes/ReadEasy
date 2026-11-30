@@ -1,0 +1,157 @@
+.auth-page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px 16px;
+  /* Not the brand green: the stripe's last (green) segment would vanish into it. */
+  background: var(--paper);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.auth-card__body {
+  padding: 32px 32px 28px;
+}
+
+.auth-card__logo {
+  height: 48px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.auth-card h1 {
+  font-size: 1.9rem;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* ---------- Form ---------- */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--spine-navy);
+  box-shadow: 0 0 0 3px rgba(5, 26, 53, 0.12);
+}
+
+.field--error input { border-color: var(--spine-red); }
+.field--error input:focus { box-shadow: 0 0 0 3px rgba(236, 40, 79, 0.15); }
+
+.field__error {
+  color: #c4183b;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.field__hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+/* Password input with show/hide toggle */
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 64px; }
+
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--spine-slate);
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.password-toggle:hover { color: var(--spine-navy); }
+
+/* Live password rules */
+.password-rules {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.password-rules li::before {
+  content: "○";
+  margin-right: 5px;
+}
+
+.password-rules li.met { color: #1e7b34; }
+.password-rules li.met::before { content: "✓"; }
+
+.form-error {
+  background: rgba(236, 40, 79, 0.08);
+  border: 1px solid rgba(236, 40, 79, 0.35);
+  color: #a3132f;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.auth-form .btn {
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--spine-navy);
+  font-weight: 600;
+}

@@ -1,8 +1,14 @@
 import { Link, NavLink } from 'react-router'
+import { useAuth } from '../auth/AuthContext'
 import logo from '../assets/Logo.svg'
 import './Header.css'
 
 export default function Header() {
+  const { user, logout } = useAuth()
+
+  // RequireAuth sees the logged-out state and redirects to /login.
+  const handleLogout = () => logout()
+
   return (
     <header className="site-header">
       <div className="header-container">
@@ -18,7 +24,14 @@ export default function Header() {
           </ul>
         </nav>
         <div className="header-cta">
-          <a href="#get-started" className="cta-button">Get Started</a>
+          {user ? (
+            <div className="header-user">
+              <span className="header-user__email" title={user.email}>{user.email}</span>
+              <button type="button" className="cta-button" onClick={handleLogout}>Log out</button>
+            </div>
+          ) : (
+            <Link to="/register" className="cta-button">Get Started</Link>
+          )}
         </div>
       </div>
       <div className="spine-stripe spine-stripe--thin" />

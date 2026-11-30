@@ -61,3 +61,30 @@
 @media (max-width: 760px) {
   .nav-menu { display: none; }
 }
+
+/* Signed-in state: email + Log out */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-user__email {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+button.cta-button {
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .header-user__email { display: none; }
+}

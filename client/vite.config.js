@@ -5,9 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // Forward /api requests to the Flask dev server (flask run defaults to :5000).
+    // Forward /api requests to the Flask dev server (port set in server/.flaskenv).
     proxy: {
-      '/api': 'http://127.0.0.1:5000',
+      '/api': 'http://127.0.0.1:5001',
     },
   },
 })
