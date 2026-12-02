@@ -1,0 +1,89 @@
+.hero {
+  background: var(--spine-green);
+  padding-block: 88px 96px;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+/* Yellow marker underline, borrowed from the logo's yellow spine. */
+.highlight {
+  background: linear-gradient(transparent 62%, var(--spine-yellow) 62% 92%, transparent 92%);
+  padding-inline: 2px;
+}
+
+.hero__lede {
+  font-size: 1.15rem;
+  color: var(--spine-slate);
+  max-width: 34em;
+  margin-bottom: 32px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 28px 20px;
+}
+
+.hero__card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.hero__card-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hero__card-total {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+  line-height: 1.1;
+}
+.hero__card-total span {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.hero__card-badge {
+  background: var(--spine-green);
+  color: var(--spine-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero { padding-block: 56px 64px; }
+}

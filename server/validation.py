@@ -6,8 +6,19 @@ from email_validator import EmailNotValidError, validate_email
 
 MIN_AGE = 13
 MAX_AGE = 120
+NAME_MAX_LENGTH = 100
 PASSWORD_MIN_LENGTH = 8
 PASSWORD_MAX_LENGTH = 128
+
+
+def normalize_name(raw):
+    """Return (name, error). Trims and collapses internal whitespace."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None, "Full name is required."
+    name = " ".join(raw.split())
+    if len(name) > NAME_MAX_LENGTH:
+        return None, f"Name must be at most {NAME_MAX_LENGTH} characters."
+    return name, None
 
 
 def normalize_email(raw):
@@ -61,6 +72,9 @@ def parse_birthday(raw, today=None):
 def validate_registration(data):
     """Return (cleaned, errors). `errors` maps field name -> message; empty if valid."""
     errors = {}
+    name, err = normalize_name(data.get("name"))
+    if err:
+        errors["name"] = err
     email, err = normalize_email(data.get("email"))
     if err:
         errors["email"] = err
@@ -71,5 +85,5 @@ def validate_registration(data):
     if err:
         errors["birthday"] = err
 
-    cleaned = {"email": email, "password": data.get("password"), "birthday": birthday}
+    cleaned = {"name": name, "email": email, "password": data.get("password"), "birthday": birthday}
     return cleaned, errors

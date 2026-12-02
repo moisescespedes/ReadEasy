@@ -20,11 +20,20 @@
   padding: 32px 32px 28px;
 }
 
+.auth-card__brand {
+  display: flex;
+  /* An image's baseline is its bottom edge, so the text sits on the logo's base. */
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
 .auth-card__logo {
   height: 48px;
   display: block;
-  margin-bottom: 20px;
 }
+
+.auth-card__brand .wordmark { font-size: 2.5rem; }
 
 .auth-card h1 {
   font-size: 1.9rem;
@@ -154,4 +163,41 @@
 .auth-switch a {
   color: var(--spine-navy);
   font-weight: 600;
+}
+
+/* ---------- Sign in with Google ---------- */
+
+.google-btn {
+  display: flex;
+  justify-content: center;
+  min-height: 44px; /* reserve space while Google's button loads */
+}
+
+.google-btn__error {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.google-error {
+  margin-top: 12px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
 }

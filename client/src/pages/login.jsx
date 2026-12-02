@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { Field, PasswordInput } from '../components/FormField'
+import GoogleSignInButton from '../components/GoogleSignInButton'
+import { useGoogleAuth } from '../auth/useGoogleAuth'
 
 function Login() {
   const { login } = useAuth()
+  const { handleCredential, googleError } = useGoogleAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -37,6 +40,10 @@ function Login() {
     <>
       <h1>Welcome back</h1>
       <p className="auth-subtitle">Log in to pick up where you left off.</p>
+
+      <GoogleSignInButton onCredential={handleCredential} text="signin_with" />
+      {googleError && <div className="form-error google-error" role="alert">{googleError}</div>}
+      <div className="auth-divider"><span>or</span></div>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {error && <div className="form-error" role="alert">{error}</div>}

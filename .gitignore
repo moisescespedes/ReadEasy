@@ -13,3 +13,6 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# User uploads (profile pictures, etc.)
+server/uploads/

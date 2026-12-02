@@ -40,7 +40,7 @@ GRANT ALL PRIVILEGES ON readeasy.* TO 'readeasy'@'127.0.0.1';
 
 ```
 cd server
-cp .env.example .env        # then fill in the values
+cp .env.example .env        # then fill in the values (also client/.env.example)
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -49,6 +49,18 @@ flask --app app db upgrade  # create/update tables
 cd ../client
 npm install
 ```
+
+## Sign in with Google
+Uses Google Identity Services: the button gives the browser a Google ID token, and Flask
+verifies it (`server/google_auth.py`) before issuing the normal ReadEasy login cookies.
+
+1. In Google Cloud Console → APIs & Services → Credentials, open the OAuth 2.0 **Web** client.
+2. Under **Authorized JavaScript origins** add `http://localhost:5173` **and** `http://localhost`
+   (plus your real domain later). No redirect URIs or client secret are needed.
+3. Put the client ID in both `server/.env` (`GOOGLE_CLIENT_ID`) and `client/.env`
+   (`VITE_GOOGLE_CLIENT_ID`). See the `.env.example` files.
+
+New Google users are asked for a birthday (Google doesn't share it) at `/complete-profile`.
 
 ## Running the application
 1. Flask server (in `server/`):

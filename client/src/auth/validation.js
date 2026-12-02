@@ -3,6 +3,14 @@
 
 export const MIN_AGE = 13
 export const PASSWORD_MIN_LENGTH = 8
+export const NAME_MAX_LENGTH = 100
+
+export function nameError(name = '') {
+  const clean = name.trim().split(/\s+/).join(' ')
+  if (!clean) return 'Full name is required.'
+  if (clean.length > NAME_MAX_LENGTH) return `Name must be at most ${NAME_MAX_LENGTH} characters.`
+  return undefined
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -27,8 +35,11 @@ export function passwordChecks(password = '') {
   }
 }
 
-export function validateRegistration({ email, password, confirmPassword, birthday }) {
+export function validateRegistration({ name, email, password, confirmPassword, birthday }) {
   const errors = {}
+
+  const nameErr = nameError(name)
+  if (nameErr) errors.name = nameErr
 
   if (!email.trim()) errors.email = 'Email is required.'
   else if (!EMAIL_PATTERN.test(email.trim())) errors.email = 'Enter a valid email address.'

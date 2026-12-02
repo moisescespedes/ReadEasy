@@ -20,10 +20,29 @@
 /* Brand stripe replaces the old grey bottom border. */
 .spine-stripe--thin { height: 4px; }
 
+.logo {
+  display: flex;
+  /* An image's baseline is its bottom edge, so the text sits on the logo's base. */
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
 .logo img {
   height: 52px;
   display: block;
 }
+
+.wordmark {
+  font-family: var(--wordmark);
+  font-weight: 700;
+  color: var(--spine-navy);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo .wordmark { font-size: 2.5rem; }
 
 .nav-menu ul {
   list-style: none;
@@ -69,13 +88,17 @@
   gap: 14px;
 }
 
-.header-user__email {
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.header-user__avatar {
+  display: block;
+  border-radius: 50%;
+  line-height: 0;
+  transition: box-shadow 0.15s ease;
+}
+
+.header-user__avatar:hover,
+.header-user__avatar:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--spine-yellow);
 }
 
 button.cta-button {
@@ -83,8 +106,4 @@ button.cta-button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-}
-
-@media (max-width: 520px) {
-  .header-user__email { display: none; }
 }

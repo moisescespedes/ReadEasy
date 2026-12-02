@@ -1,18 +1,11 @@
-import Hero from '../components/home/Hero'
-import Features from '../components/home/Features'
-import Community from '../components/home/Community'
-import Insights from '../components/home/Insights'
-import HowItWorks from '../components/home/HowItWorks'
-import CallToAction from '../components/home/CallToAction'
-import './home.css'
+import Hero from '../components/sections/Hero'
+import HowItWorks from '../components/sections/HowItWorks'
+import CallToAction from '../components/sections/CallToAction'
 
 function Home() {
   return (
     <>
       <Hero />
-      <Features />
-      <Community />
-      <Insights />
       <HowItWorks />
       <CallToAction />
     </>

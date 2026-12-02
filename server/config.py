@@ -1,6 +1,8 @@
 import os
 from datetime import timedelta
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 
 class Config:
     # Secrets and the database URL come from server/.env (see .env.example).
@@ -10,6 +12,13 @@ class Config:
     # --- Database (MySQL via PyMySQL) ---
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 280}
+
+    # --- Google sign-in (public OAuth client ID, also used by the client) ---
+    GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
+
+    # --- Uploads (local disk; see storage.py) ---
+    UPLOAD_DIR = os.environ.get("UPLOAD_DIR", os.path.join(BASE_DIR, "uploads"))
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # reject request bodies over 5 MB
 
     # --- JWT, stored in HttpOnly cookies ---
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "dev-only-insecure-jwt-secret-key-change-me")

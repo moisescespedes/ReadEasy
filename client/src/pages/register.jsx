@@ -9,11 +9,14 @@ import {
   validateRegistration,
 } from '../auth/validation'
 import { Field, PasswordInput } from '../components/FormField'
+import GoogleSignInButton from '../components/GoogleSignInButton'
+import { useGoogleAuth } from '../auth/useGoogleAuth'
 
-const EMPTY = { email: '', password: '', confirmPassword: '', birthday: '' }
+const EMPTY = { name: '', email: '', password: '', confirmPassword: '', birthday: '' }
 
 function Register() {
   const { register } = useAuth()
+  const { handleCredential, googleError } = useGoogleAuth()
   const navigate = useNavigate()
 
   const [form, setForm] = useState(EMPTY)
@@ -44,7 +47,12 @@ function Register() {
 
     setSubmitting(true)
     try {
-      await register({ email: form.email.trim(), password: form.password, birthday: form.birthday })
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        birthday: form.birthday,
+      })
       navigate('/', { replace: true })
     } catch (err) {
       if (Object.keys(err.fieldErrors || {}).length) setErrors(err.fieldErrors)
@@ -58,8 +66,18 @@ function Register() {
       <h1>Create your account</h1>
       <p className="auth-subtitle">Start your shelf and see what others are reading.</p>
 
+      <GoogleSignInButton onCredential={handleCredential} text="signup_with" />
+      {googleError && <div className="form-error google-error" role="alert">{googleError}</div>}
+      <div className="auth-divider"><span>or</span></div>
+
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {formError && <div className="form-error" role="alert">{formError}</div>}
+
+        <Field id="name" label="Full name" error={errors.name}>
+          {(a) => (
+            <input {...a} type="text" autoComplete="name" maxLength={100} value={form.name} onChange={update('name')} />
+          )}
+        </Field>
 
         <Field id="email" label="Email" error={errors.email}>
           {(a) => (

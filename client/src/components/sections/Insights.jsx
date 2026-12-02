@@ -1,3 +1,5 @@
+import './Insights.css'
+
 // Sample numbers for the preview — swap for API data once it exists.
 const STATS = [
   { value: '9,420', label: 'pages read', color: 'var(--spine-yellow)' },

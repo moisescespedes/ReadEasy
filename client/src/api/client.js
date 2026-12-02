@@ -29,7 +29,9 @@ function readCookie(name) {
 
 async function send(path, options) {
   const method = (options.method || 'GET').toUpperCase()
-  const headers = { 'Content-Type': 'application/json', ...options.headers }
+  // File uploads (FormData) need the browser to set the multipart Content-Type itself.
+  const isForm = options.body instanceof FormData
+  const headers = { ...(isForm ? {} : { 'Content-Type': 'application/json' }), ...options.headers }
 
   if (UNSAFE_METHODS.includes(method)) {
     const csrfCookie = path === '/auth/refresh' ? 'csrf_refresh_token' : 'csrf_access_token'
@@ -73,5 +75,8 @@ export const api = {
   get: (path) => request(path),
   post: (path, body) => request(path, { method: 'POST', body: JSON.stringify(body ?? {}) }),
   put: (path, body) => request(path, { method: 'PUT', body: JSON.stringify(body ?? {}) }),
+  patch: (path, body) => request(path, { method: 'PATCH', body: JSON.stringify(body ?? {}) }),
   delete: (path) => request(path, { method: 'DELETE' }),
+  /** Send a FormData body (file uploads). */
+  upload: (path, formData, method = 'PUT') => request(path, { method, body: formData }),
 }

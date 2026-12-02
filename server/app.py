@@ -30,6 +30,11 @@ def create_app(config_class=Config):
     import models  # noqa: F401  (registers models with SQLAlchemy / migrations)
 
     register_blueprints(app)
+
+    @app.errorhandler(413)
+    def too_large(e):
+        return jsonify({"errors": {"avatar": "That file is too large (max 5 MB)."}}), 413
+
     return app
 
 

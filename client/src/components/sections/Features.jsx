@@ -1,3 +1,5 @@
+import './Features.css'
+
 const FEATURES = [
   {
     color: 'var(--spine-red)',

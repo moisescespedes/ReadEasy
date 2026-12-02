@@ -23,11 +23,10 @@ export default function Footer() {
           <p>A cleaner home for your bookshelf, and your friends&apos; too.</p>
         </div>
         <nav className="footer__links" aria-label="Footer">
-          <a href="#features">Features</a>
-          <a href="#community">Community</a>
-          <a href="#insights">Insights</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#get-started">Get started</a>
+          <Link to="/">Home</Link>
+          <Link to="/features">Features</Link>
+          <Link to="/community">Community</Link>
+          <Link to="/insights">Insights</Link>
         </nav>
       </div>
       <div className="container footer__bottom">

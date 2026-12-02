@@ -1,3 +1,5 @@
+import './Community.css'
+
 // Sample activity — replace with the friends feed from the API later.
 const ACTIVITY = [
   { name: 'Maya R.', initials: 'MR', color: 'var(--spine-red)', action: 'finished', book: 'The Left Hand of Darkness', rating: 5, when: '2h ago' },

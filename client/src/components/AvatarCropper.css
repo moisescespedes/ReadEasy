@@ -1,0 +1,59 @@
+.cropper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 26, 53, 0.6);
+}
+
+.cropper-dialog {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.cropper-dialog h2 {
+  font-size: 1.5rem;
+}
+
+.cropper-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 4px 0 16px;
+}
+
+.cropper-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--spine-navy);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cropper-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+}
+
+.cropper-zoom input {
+  flex: 1;
+  accent-color: var(--spine-navy);
+}
+
+.cropper-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}

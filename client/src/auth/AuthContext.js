@@ -4,9 +4,11 @@ export const AuthContext = createContext(null)
 
 /**
  * Current auth state and actions:
- *   user     - the logged-in user ({ id, email, birthday, created_at }) or null
+ *   user     - the logged-in user ({ id, name, email, birthday, avatar_url, created_at }) or null
  *   status   - 'loading' | 'authenticated' | 'anonymous'
- *   register({ email, password, birthday }), login({ email, password }), logout()
+ *   register({ name, email, password, birthday }), login({ email, password }), logout()
+ *   googleSignIn({ credential, name?, birthday? }) - see AuthProvider
+ *   updateUser(user) - store an updated user returned by the API (e.g. after a profile edit)
  */
 export function useAuth() {
   const ctx = useContext(AuthContext)

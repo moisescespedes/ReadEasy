@@ -1,0 +1,119 @@
+.community__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.feed,
+.shelf-panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-width: 0;
+}
+
+.panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.feed ul { list-style: none; }
+
+.feed__item {
+  display: flex;
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--border);
+}
+.feed__item:first-child { border-top: none; padding-top: 0; }
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--spine-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.feed__body em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--spine-navy);
+}
+
+.feed__meta {
+  display: flex;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stars { color: #e0a800; letter-spacing: 1px; }
+.stars__empty { color: var(--border); }
+
+/* A bookshelf of spines, straight out of the logo. */
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 260px;
+  overflow-x: auto;
+  padding-inline: 4px;
+}
+
+.shelf__book {
+  position: relative;
+  flex: 1 0 44px;
+  max-width: 64px;
+  background: var(--c);
+  border-radius: 3px 3px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 12px 28px;
+  transition: transform 0.2s ease;
+}
+.shelf__book:hover { transform: translateY(-8px); }
+
+/* White title band near the bottom, as in the logo. */
+.shelf__book::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 2px;
+  background: #fff;
+}
+
+.shelf__book span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 100%;
+}
+
+.shelf__board {
+  height: 10px;
+  background: var(--spine-navy);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .community__grid { grid-template-columns: 1fr; }
+}

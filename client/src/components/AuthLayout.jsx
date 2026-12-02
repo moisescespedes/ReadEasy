@@ -9,7 +9,10 @@ export default function AuthLayout() {
       <div className="auth-card">
         <div className="spine-stripe" />
         <div className="auth-card__body">
-          <img src={logo} alt="ReadEasy" className="auth-card__logo" />
+          <div className="auth-card__brand">
+            <img src={logo} alt="" className="auth-card__logo" />
+            <span className="wordmark">ReadEasy</span>
+          </div>
           <Outlet />
         </div>
       </div>

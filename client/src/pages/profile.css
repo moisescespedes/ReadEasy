@@ -1,0 +1,113 @@
+.profile {
+  max-width: 720px;
+}
+
+.profile .section__head {
+  margin-bottom: 32px;
+}
+
+.profile__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.profile__card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+.profile__photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.profile__photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile__hint {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Reuse the auth form field styles on this page. */
+.profile .field label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+  margin-bottom: 6px;
+}
+
+.profile .field input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.profile .field input:focus {
+  outline: none;
+  border-color: var(--spine-navy);
+  box-shadow: 0 0 0 3px rgba(5, 26, 53, 0.12);
+}
+
+.profile .field--error input { border-color: var(--spine-red); }
+
+.profile .field__error,
+.profile__error {
+  color: #c4183b;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.profile__notice {
+  color: #1e7b34;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.profile__readonly {
+  margin-top: 18px;
+}
+
+.profile__readonly span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+  margin-bottom: 4px;
+}
+
+.profile__readonly p {
+  color: var(--text-muted);
+}
+
+.profile__form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.profile__form-actions .profile__notice {
+  margin-top: 0;
+}
+
+.profile .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

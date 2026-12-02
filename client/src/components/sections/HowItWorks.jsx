@@ -1,3 +1,5 @@
+import './HowItWorks.css'
+
 const STEPS = [
   { title: 'Build your shelf', body: 'Add books by title or author, or import your history from Goodreads.', color: 'var(--spine-red)' },
   { title: 'Find your people', body: 'Follow friends and readers with great taste to see their shelves and reviews.', color: 'var(--spine-yellow)' },

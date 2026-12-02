@@ -1,0 +1,16 @@
+.cta {
+  background: var(--spine-yellow);
+  padding-block: 80px;
+}
+
+.cta__inner {
+  text-align: center;
+}
+
+.cta h2 { margin-bottom: 12px; }
+
+.cta p {
+  color: var(--spine-slate);
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+}

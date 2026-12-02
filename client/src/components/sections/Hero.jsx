@@ -1,4 +1,6 @@
+import { Link } from 'react-router'
 import SpineChart from '../SpineChart'
+import './Hero.css'
 
 // Sample data for the preview card — replace with the user's real stats later.
 const SAMPLE_MONTHS = [
@@ -26,7 +28,7 @@ export default function Hero() {
           </p>
           <div className="hero__actions">
             <a href="#get-started" className="btn btn--primary">Start your shelf</a>
-            <a href="#insights" className="btn btn--outline">See the insights</a>
+            <Link to="/insights" className="btn btn--outline">See the insights</Link>
           </div>
         </div>
 
