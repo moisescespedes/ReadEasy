@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router'
-import logo from '../assets/Logo.svg'
 import './AuthLayout.css'
 
 // Shell for /register and /login: a centered card, no marketing header/footer.
@@ -10,7 +9,7 @@ export default function AuthLayout() {
         <div className="spine-stripe" />
         <div className="auth-card__body">
           <div className="auth-card__brand">
-            <img src={logo} alt="" className="auth-card__logo" />
+            <img src="/Logo.svg" alt="" className="auth-card__logo" />
             <span className="wordmark">ReadEasy</span>
           </div>
           <Outlet />

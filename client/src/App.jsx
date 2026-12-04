@@ -18,7 +18,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Signed-out only: signed-in users are redirected to / */}
+          {/* Signed-out users/ */}
           <Route element={<RedirectIfAuthed />}>
             <Route element={<AuthLayout />}>
               <Route path="register" element={<Register />} />
@@ -27,7 +27,7 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* Signed-in only: everyone else is redirected to /login */}
+          {/* Signed-in users */}
           <Route element={<RequireAuth />}>
             <Route element={<Layout />}>
               <Route index element={<Home />} />

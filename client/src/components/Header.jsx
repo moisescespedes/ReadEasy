@@ -1,7 +1,6 @@
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import Avatar from './Avatar'
-import logo from '../assets/Logo.svg'
 import './Header.css'
 
 export default function Header() {
@@ -14,7 +13,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-container">
         <Link to="/" className="logo">
-          <img src={logo} alt="" />
+          <img src="/Logo.svg" alt="" />
           <span className="wordmark">ReadEasy</span>
         </Link>
         <nav className="nav-menu">
