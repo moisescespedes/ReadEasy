@@ -27,7 +27,7 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* Signed-in only: everyone else is redirected to /register */}
+          {/* Signed-in only: everyone else is redirected to /login */}
           <Route element={<RequireAuth />}>
             <Route element={<Layout />}>
               <Route index element={<Home />} />

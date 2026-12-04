@@ -1,14 +1,13 @@
-import Hero from '../components/sections/Hero'
-import HowItWorks from '../components/sections/HowItWorks'
-import CallToAction from '../components/sections/CallToAction'
+import Feed from '../components/home/Feed'
+import Recommendations from '../components/home/Recommendations'
+import './home.css'
 
 function Home() {
   return (
-    <>
-      <Hero />
-      <HowItWorks />
-      <CallToAction />
-    </>
+    <div className="container home">
+      <div className="home__feed"><Feed /></div>
+      <aside className="home__sidebar"><Recommendations /></aside>
+    </div>
   )
 }
 

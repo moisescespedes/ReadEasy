@@ -35,50 +35,6 @@
   gap: 12px;
 }
 
-.hero__card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 28px 28px 20px;
-}
-
-.hero__card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 36px;
-}
-
-.hero__card-label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.hero__card-total {
-  font-family: var(--serif);
-  font-size: 2.2rem;
-  font-weight: 600;
-  color: var(--spine-navy);
-  line-height: 1.1;
-}
-.hero__card-total span {
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-.hero__card-badge {
-  background: var(--spine-green);
-  color: var(--spine-navy);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
 @media (max-width: 900px) {
   .hero__grid {
     grid-template-columns: 1fr;

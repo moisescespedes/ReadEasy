@@ -1,3 +1,4 @@
+import ReadingChartCard from '../ReadingChartCard'
 import './Insights.css'
 
 // Sample numbers for the preview — swap for API data once it exists.
@@ -6,6 +7,17 @@ const STATS = [
   { value: '31', label: 'books finished', color: 'var(--spine-green)' },
   { value: '4.1', label: 'average rating', color: 'var(--spine-red)' },
   { value: '18', label: 'day streak', color: '#ffffff' },
+]
+
+// Books finished per month (sample data until reading analytics exist).
+const MONTHS = [
+  { label: 'Jan', value: 3 },
+  { label: 'Feb', value: 2 },
+  { label: 'Mar', value: 5 },
+  { label: 'Apr', value: 4 },
+  { label: 'May', value: 6 },
+  { label: 'Jun', value: 4 },
+  { label: 'Jul', value: 7 },
 ]
 
 const GENRES = [
@@ -56,6 +68,8 @@ export default function Insights() {
             </ul>
           </div>
         </div>
+
+        <ReadingChartCard className="insights__chart" year={2026} months={MONTHS} badge="+24% vs 2025" />
       </div>
     </section>
   )

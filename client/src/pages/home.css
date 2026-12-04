@@ -1,0 +1,49 @@
+/* Signed-in home: feed (main column) on the left, recommendations on the right. */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas: "feed sidebar";
+  gap: 40px;
+  align-items: start;
+  padding-block: 40px 80px;
+}
+
+.home__feed { grid-area: feed; }
+
+.home__sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+/* Narrow screens: recommendations become a swipeable row above the feed. */
+@media (max-width: 900px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "sidebar"
+      "feed";
+    gap: 32px;
+    padding-block: 28px 64px;
+  }
+
+  .home__sidebar { position: static; }
+}
+
+/* ---------- Loading skeletons (feed + recommendations) ---------- */
+
+.skeleton {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eeece6 0%, #f6f4ef 50%, #eeece6 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton--cover { width: 56px; height: 84px; flex-shrink: 0; }
+.skeleton--line { height: 12px; width: 140px; margin-top: 6px; }
+.skeleton--short { width: 90px; }
+
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}

@@ -10,7 +10,7 @@ export const AuthContext = createContext(null)
  *   googleSignIn({ credential, name?, birthday? }) - see AuthProvider
  *   updateUser(user) - store an updated user returned by the API (e.g. after a profile edit)
  */
-export function useAuth() {
+export function  useAuth() {
   const ctx = useContext(AuthContext)
   if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>')
   return ctx

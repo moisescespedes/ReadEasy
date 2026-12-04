@@ -1,0 +1,63 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.empty-state--compact { padding: 32px 20px; }
+
+.empty-state__art {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 64px;
+  margin-bottom: 20px;
+  padding-inline: 6px;
+  border-bottom: 2px solid var(--spine-navy);
+}
+.empty-state--compact .empty-state__art { height: 48px; }
+
+.empty-state__art span {
+  position: relative;
+  width: 14px;
+  height: var(--h);
+  background: var(--c);
+  border-radius: 2px 2px 0 0;
+}
+.empty-state--compact .empty-state__art span { width: 11px; }
+
+/* White "title band", as on the logo's spines. */
+.empty-state__art span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  height: 2px;
+  background: #fff;
+}
+
+.empty-state__lean {
+  transform: rotate(14deg);
+  transform-origin: bottom left;
+  margin-left: 2px;
+}
+
+.empty-state__title {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+.empty-state--compact .empty-state__title { font-size: 1.05rem; }
+
+.empty-state__message {
+  max-width: 34em;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.empty-state__action { margin-top: 20px; }

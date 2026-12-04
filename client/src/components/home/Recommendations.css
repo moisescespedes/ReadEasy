@@ -1,0 +1,65 @@
+.recs__head { margin-bottom: 16px; }
+.recs__head .eyebrow { margin-bottom: 4px; }
+
+.recs__heading { font-size: 1.4rem; }
+
+.recs__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rec-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.rec-card__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rec-card__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--spine-navy);
+  line-height: 1.25;
+}
+
+.rec-card__author {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.rec-card--skeleton .rec-card__info { flex: 1; }
+
+.rec-card__reason {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--spine-slate);
+  border-left: 3px solid var(--spine-yellow);
+  padding-left: 8px;
+}
+
+/* On narrow screens the recommendations sit above the feed as a swipeable row. */
+@media (max-width: 900px) {
+  .recs__list {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+
+  .rec-card {
+    flex: 0 0 260px;
+    scroll-snap-align: start;
+  }
+}

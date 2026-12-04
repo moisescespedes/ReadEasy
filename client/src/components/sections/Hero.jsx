@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import SpineChart from '../SpineChart'
+import ReadingChartCard from '../ReadingChartCard'
 import './Hero.css'
 
 // Sample data for the preview card — replace with the user's real stats later.
@@ -32,16 +32,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__card">
-          <div className="hero__card-head">
-            <div>
-              <p className="hero__card-label">Books read · 2026</p>
-              <p className="hero__card-total">31 <span>books</span></p>
-            </div>
-            <span className="hero__card-badge">+24% vs 2025</span>
-          </div>
-          <SpineChart data={SAMPLE_MONTHS} unit="books" />
-        </div>
+        <ReadingChartCard year={2026} months={SAMPLE_MONTHS} badge="+24% vs 2025" />
       </div>
     </section>
   )

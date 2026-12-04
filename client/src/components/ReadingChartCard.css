@@ -1,0 +1,44 @@
+.reading-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 28px 20px;
+  color: var(--text);
+}
+
+.reading-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.reading-card__label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.reading-card__total {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--spine-navy);
+  line-height: 1.1;
+}
+.reading-card__total span {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.reading-card__badge {
+  background: var(--spine-green);
+  color: var(--spine-navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
