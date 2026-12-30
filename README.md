@@ -10,8 +10,6 @@ are reading, and get recommendations, in a cleaner interface with reading insigh
 
 <p align="center">
   <img src="docs/screenshots/login.jpg" alt="ReadEasy login page with Google sign-in" width="48%">
-  &nbsp;
-  <img src="docs/screenshots/home.jpg" alt="ReadEasy home page with feed and recommendations panels" width="48%">
 </p>
 
 ## Features
