@@ -1,5 +1,30 @@
 # ReadEasy
-Goodreads rework with better UI and analytics.
+A full-stack book discovery and social reading app: track what you read, see what friends
+are reading, and get recommendations, in a cleaner interface with reading insights.
+
+**Stack:** React + Vite · Flask REST API · MySQL (SQLAlchemy, Alembic) · JWT auth in HttpOnly cookies · Google sign-in
+
+> **Status: work in progress.** Accounts, sign-in and profiles work today; the feed,
+> recommendations and insights are being built (the home page shows their empty/error
+> states until then).
+
+<p align="center">
+  <img src="docs/screenshots/login.jpg" alt="ReadEasy login page with Google sign-in" width="48%">
+  &nbsp;
+  <img src="docs/screenshots/home.jpg" alt="ReadEasy home page with feed and recommendations panels" width="48%">
+</p>
+
+## Features
+- **Accounts:** email/password registration with validation, or one-click Sign in with Google
+- **Secure sessions:** short-lived JWT access tokens in HttpOnly cookies, refresh tokens, and CSRF protection
+- **Profiles:** name and avatar upload with in-browser cropping
+- **Home page:** cursor-paginated activity feed and personalized recommendations *(in progress)*
+
+## Roadmap
+- Book search and shelves (want to read / reading / read)
+- Follow friends; real per-user feed
+- Recommendations based on reading history
+- Reading insights and charts
 
 ## Project layout
 ```
